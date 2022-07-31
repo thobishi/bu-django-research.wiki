@@ -24,6 +24,7 @@ username$ pwd
 /app
 username$ django-admin startproject bu_django .
 ```
+
 2. Below is your project structure:
 ```
 /app/
@@ -35,12 +36,14 @@ username$ django-admin startproject bu_django .
         asgi.py
         wsgi.py
 ```
+
 3. While inside `/app/` folder you can run `python manage.py runserver 0.0.0.0:8088` command if project is created on your laptop.
 4. Now we need to create our `Polls Application`:
 ```
 username$ cd /app/
 username$ python manage.py startapp polls
 ```
+
 5. Once app is created you should see the following structure for `polls` folder:
 ```
 /app/polls/
@@ -54,7 +57,17 @@ username$ python manage.py startapp polls
     urls.py
     views.py
 ```
-6. In the /app/polls folder you need to create a file `urls.py`, add the following contents:
+
+6. Write the index view for you `polls` application, update `/app/polls/views.py` with the following entries:
+```
+from django.http import HttpResponse
+
+#
+def index(request):
+    return HttpResponse("Hello, world. You're at the polls index.")
+```
+
+7. In the /app/polls folder you need to create a file `urls.py`, add the following contents:
 ```
 from django.urls import path
 
@@ -64,7 +77,8 @@ urlpatterns = [
     path('', views.index, name='index'),
 ]
 ```
-7. Now you need to point the root URLconfig file to polls application's `urls.py` file, so updated `/app/bu_django/urls.py` as follows:
+
+8. Now you need to point the root URLconfig file to polls application's `urls.py` file, so updated `/app/bu_django/urls.py` as follows:
 ```
 from django.contrib import admin
 from django.urls import include, path
