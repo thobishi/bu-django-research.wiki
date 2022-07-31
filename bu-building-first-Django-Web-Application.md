@@ -54,3 +54,25 @@ username$ python manage.py startapp polls
     urls.py
     views.py
 ```
+6. In the /app/polls folder you need to create a file `urls.py`, add the following contents:
+```
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path('', views.index, name='index'),
+]
+```
+7. Now you need to point the root URLconfig file to polls application's `urls.py` file, so updated `/app/bu_django/urls.py` as follows:
+```
+from django.contrib import admin
+from django.urls import include, path
+
+urlpatterns = [
+    path('polls/', include('polls.urls')),
+    path('admin/', admin.site.urls),
+]
+```
+
+
